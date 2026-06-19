@@ -1,0 +1,16 @@
+{
+  "name": "microservicios-jwt",
+  "version": "1.0.0",
+  "description": "Microservicios con autenticación JWT RS256 (asimétrica)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "keygen": "bash keypair.sh"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
