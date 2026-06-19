@@ -10,8 +10,19 @@ const authMiddleware = (req, res, next) => {
   }
 
   const token = authHeader.split(' ')[1];
-  req.user = verifyToken(token);
-  next();
+
+  try {
+    req.user = verifyToken(token);
+    next();
+  } catch (err) {
+    if (err.name === 'TokenExpiredError') {
+      return res.status(401).json({ error: 'El token ha expirado' });
+    }
+    if (err.name === 'JsonWebTokenError') {
+      return res.status(401).json({ error: 'Token inválido o algoritmo no permitido' });
+    }
+    return res.status(401).json({ error: 'Autenticación fallida' });
+  }
 };
 
 module.exports = authMiddleware;
