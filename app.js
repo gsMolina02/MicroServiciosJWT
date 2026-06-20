@@ -1,4 +1,6 @@
+require('./instrument');
 require('dotenv').config();
+const Sentry = require('@sentry/node');
 const express = require('express');
 const authRoutes = require('./routes/auth.routes');
 const servicesRoutes = require('./routes/services.routes');
@@ -8,6 +10,8 @@ app.use(express.json());
 
 app.use('/v1/auth', authRoutes);
 app.use('/v1', servicesRoutes);
+
+Sentry.setupExpressErrorHandler(app);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
